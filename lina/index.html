@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Lina 🌷</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Parisienne&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+   font-family:'Parisienne',cursive;
+}
+
+body{
+    background: linear-gradient(135deg,#ffe4ec,#ffd6e7,#fff0f5);
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+.container{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:20px;
+}
+
+.flower{
+    font-size:90px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-15px);
+    }
+}
+
+h1{
+    font-family:'Dancing Script',cursive;
+    font-size:4rem;
+    color:#d14d72;
+    margin-top:15px;
+}
+
+.subtitle{
+    margin-top:10px;
+    color:#555;
+    font-size:1.1rem;
+}
+
+button{
+    margin-top:35px;
+    padding:14px 35px;
+    border:none;
+    border-radius:30px;
+    background:#ff7aa2;
+    color:white;
+    font-size:1rem;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    background:#ff5f8f;
+}
+
+.letter-page{
+    display:none;
+    min-height:100vh;
+    justify-content:center;
+    align-items:center;
+    padding:40px 20px;
+}
+
+.letter{
+    max-width:800px;
+    background:white;
+    padding:40px;
+    border-radius:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,.1);
+    text-align:left;
+}
+
+.letter h2{
+    color:#d14d72;
+    margin-bottom:20px;
+}
+
+.letter p{
+    line-height:1.9;
+    color:#444;
+    margin-bottom:12px;
+}
+
+.signature{
+    margin-top:30px;
+    text-align:right;
+    font-family:'Dancing Script',cursive;
+    font-size:2rem;
+    color:#d14d72;
+}
+
+.footer{
+    margin-top:30px;
+    text-align:center;
+    color:#888;
+    font-style:italic;
+}
+
+.petal{
+    position:fixed;
+    top:-20px;
+    animation:fall linear infinite;
+    pointer-events:none;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(360deg);
+    }
+}
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="laguu.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicBtn" onclick="toggleMusic()">
+    🔇 Musik
+</button>
+
+<div class="container" id="home">
+    <div class="flower">🌷</div>
+
+    <h1>Untuk Lina Qodariah</h1>
+
+    <p class="subtitle">
+        Ada beberapa hal yang sudah lama ingin aku sampaikan.
+    </p>
+
+    <button onclick="openLetter()">
+        Baca Pesan 💌
+    </button>
+</div>
+
+<div class="letter-page" id="letterPage">
+    <div class="letter">
+
+        <h2>Untuk Lina,</h2>
+
+        <p>
+            Aku tahu kita sama-sama pernah melewati banyak hal.
+            Ada kesalahan yang pernah aku buat,
+            ada hal-hal yang mungkin meninggalkan luka,
+            dan untuk itu aku benar-benar minta maaf.
+        </p>
+
+        <p>
+            Selama waktu yang berlalu,
+            aku banyak belajar.
+            Aku belajar memahami kesalahanku,
+            belajar menjadi lebih dewasa,
+            dan belajar bahwa beberapa hal berharga
+            tidak boleh dianggap biasa.
+        </p>
+
+        <p>
+            Aku tidak bisa mengubah masa lalu,
+            tapi aku bisa berubah menjadi lebih baik
+            dari diriku yang dulu.
+        </p>
+
+        <p>
+            Karena itu,
+            hari ini aku memberanikan diri
+            untuk mengatakan sesuatu yang mungkin
+            sudah lama ingin kusampaikan.
+        </p>
+
+        <p>
+            Jika suatu saat kamu bersedia,
+            aku ingin mengenalmu lagi dari awal.
+            Bukan untuk menghapus masa lalu,
+            melainkan untuk membangun sesuatu yang lebih baik
+            dari sebelumnya.
+        </p>
+
+        <p>
+            Apa pun jawabanmu nanti,
+            aku akan tetap menghargainya.
+        </p>
+
+        <p>
+            Terima kasih karena sudah meluangkan waktu
+            untuk membaca ini.
+        </p>
+
+        <div class="signature">
+            — Awan
+        </div>
+
+        <div class="footer">
+            🌸 Beberapa bunga membutuhkan waktu untuk tumbuh kembali.
+        </div>
+
+    </div>
+</div>
+
+<script>
+
+const music = document.getElementById("bgMusic");
+let isPlaying = false;
+
+function openLetter(){
+
+    document.getElementById("home").style.display = "none";
+    document.getElementById("letterPage").style.display = "flex";
+
+    if(!isPlaying){
+        music.play();
+        isPlaying = true;
+        document.getElementById("musicBtn").innerHTML = "🔊 Musik";
+    }
+}
+
+function toggleMusic(){
+
+    if(isPlaying){
+        music.pause();
+        document.getElementById("musicBtn").innerHTML = "🔇 Musik";
+    }else{
+        music.play();
+        document.getElementById("musicBtn").innerHTML = "🔊 Musik";
+    }
+
+    isPlaying = !isPlaying;
+}
+
+function createPetal(){
+    const petal = document.createElement("div");
+
+    petal.classList.add("petal");
+    petal.innerHTML = "🌸";
+
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.fontSize = (15 + Math.random() * 20) + "px";
+    petal.style.animationDuration = (5 + Math.random() * 8) + "s";
+
+    document.body.appendChild(petal);
+
+    setTimeout(() => {
+        petal.remove();
+    }, 13000);
+}
+
+setInterval(createPetal, 500);
+
+</script>
+
+</body>
+</html>
